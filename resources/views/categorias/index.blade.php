@@ -68,8 +68,8 @@
 
                                                 <button type="submit"
                                                         class="btn-danger !px-3 !py-1.5"
-                                                        onclick="return confirm('¿Está seguro de que desea eliminar esta categoría?')">
-                                                    Eliminar
+                                                        onclick="return confirm('¿Está seguro de que desea deshabilitar esta categoría?')">
+                                                    Deshabilitar
                                                 </button>
                                             </form>
                                         </div>

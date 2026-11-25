@@ -79,16 +79,12 @@ class CategoriaController extends Controller
      * Remove the specified resource from storage.
      */
     public function destroy(Categoria $categoria)
-    {
-        // No se puede eliminar una categoría que tiene productos
-        if (Producto::where('categoria_id', $categoria->id)->exists()) {
-            return redirect()->route('categorias.index')
-                ->with('error', 'No se puede eliminar: la categoría tiene productos.');
-        }
+   {
+    $categoria->activa = false;
 
-        $categoria->delete();
+    $categoria->save();
 
-        return redirect()->route('categorias.index')
-            ->with('success', 'Categoría eliminada exitosamente.');
-    }
+    return redirect()->route('categorias.index')
+        ->with('success', 'Categoría deshabilitada exitosamente.');
+}
 }
