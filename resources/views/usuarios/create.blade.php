@@ -104,7 +104,6 @@
                                     class="w-full rounded-md border-zinc-600 bg-zinc-700 text-white shadow-sm focus:border-violet-500 focus:ring-violet-500 @error('rol') border-red-500 @enderror"
                                 >
                                     <option value="cliente" {{ old('rol', 'cliente') == 'cliente' ? 'selected' : '' }}>Cliente</option>
-                                    <option value="colaborador" {{ old('rol', 'cliente') == 'colaborador' ? 'selected' : '' }}>Colaborador</option>
                                     <option value="propietario" {{ old('rol', 'cliente') == 'propietario' ? 'selected' : '' }}>Propietario</option>
                                 </select>
                             </div>
