@@ -45,15 +45,9 @@ class ProductoController extends Controller
             'stock_minimo' => 'required|integer|min:0',
             'activo' => 'required|in:0,1',
             'imagen' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-        ], [
-            'imagen.image' => 'El archivo debe ser una imagen.',
-            'imagen.mimes' => 'La imagen debe ser JPG, PNG o WebP.',
-            'imagen.max' => 'La imagen no puede pesar más de 2 MB.',
-            'imagen.uploaded' => 'No se pudo subir la imagen. Revisa que pese menos de 2 MB.',
         ]);
 
-        // Todos los campos menos el archivo de la imagen
-        $datos = $request->except('imagen');
+        $datos = $request->except('imagen', 'quitar_imagen');
 
         if ($request->hasFile('imagen')) {
             $datos['imagen'] = $request->file('imagen')->store('productos', 'public');
@@ -96,25 +90,17 @@ class ProductoController extends Controller
             'stock_minimo' => 'required|integer|min:0',
             'activo' => 'required|in:0,1',
             'imagen' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-        ], [
-            'imagen.image' => 'El archivo debe ser una imagen.',
-            'imagen.mimes' => 'La imagen debe ser JPG, PNG o WebP.',
-            'imagen.max' => 'La imagen no puede pesar más de 2 MB.',
-            'imagen.uploaded' => 'No se pudo subir la imagen. Revisa que pese menos de 2 MB.',
+            'quitar_imagen' => 'nullable|boolean',
         ]);
 
-        $datos = $request->except('imagen');
+        $datos = $request->except('imagen', 'quitar_imagen');
 
         if ($request->hasFile('imagen')) {
-            // Se borra la imagen anterior y se guarda la nueva
-            if ($producto->imagen) {
-                Storage::disk('public')->delete($producto->imagen);
-            }
-
+            // Reemplaza la imagen anterior
+            $this->borrarImagen($producto);
             $datos['imagen'] = $request->file('imagen')->store('productos', 'public');
-        } elseif ($request->boolean('quitar_imagen') && $producto->imagen) {
-            // Casilla "Quitar imagen actual"
-            Storage::disk('public')->delete($producto->imagen);
+        } elseif ($request->boolean('quitar_imagen')) {
+            $this->borrarImagen($producto);
             $datos['imagen'] = null;
         }
 
@@ -137,14 +123,20 @@ class ProductoController extends Controller
                 ->with('error', 'No se puede eliminar: el producto tiene pedidos o está en un carrito. Desactívalo en su lugar.');
         }
 
-        // Se borra también el archivo de la imagen
-        if ($producto->imagen) {
-            Storage::disk('public')->delete($producto->imagen);
-        }
-
+        $this->borrarImagen($producto);
         $producto->delete();
 
         return redirect()->route('productos.index')
             ->with('success', 'Producto eliminado exitosamente.');
+    }
+
+    /**
+     * Elimina del disco la imagen actual del producto, si tiene.
+     */
+    private function borrarImagen(Producto $producto): void
+    {
+        if ($producto->imagen) {
+            Storage::disk('public')->delete($producto->imagen);
+        }
     }
 }

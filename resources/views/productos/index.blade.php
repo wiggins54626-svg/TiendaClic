@@ -67,17 +67,13 @@
 
                                         <td class="px-4 py-3">
                                             <div class="flex items-center gap-3">
-
-                                                @if ($producto->imagen)
-                                                    <img src="{{ asset('storage/' . $producto->imagen) }}"
-                                                         alt="{{ $producto->nombre }}"
-                                                         class="h-10 w-10 rounded-md object-cover">
+                                                @if ($producto->imagen_url)
+                                                    <img src="{{ $producto->imagen_url }}" alt=""
+                                                         class="h-10 w-10 rounded object-cover border border-zinc-600">
                                                 @else
-                                                    <div class="h-10 w-10 rounded-md bg-zinc-700"></div>
+                                                    <div class="h-10 w-10 rounded bg-zinc-700"></div>
                                                 @endif
-
                                                 <span>{{ $producto->nombre }}</span>
-
                                             </div>
                                         </td>
 

@@ -165,20 +165,17 @@
                         {{-- Imagen --}}
                         <div class="mb-6">
                             <label for="imagen" class="block text-sm font-medium mb-1">
-                                Imagen (opcional)
+                                Imagen
                             </label>
 
                             <input
                                 type="file"
                                 id="imagen"
                                 name="imagen"
-                                accept="image/png,image/jpeg,image/webp"
-                                class="w-full rounded-md border border-zinc-600 bg-zinc-700 text-sm text-zinc-200 file:mr-4 file:rounded-md file:border-0 file:bg-violet-600 file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-violet-700 @error('imagen') border-red-500 @enderror"
+                                accept="image/jpeg,image/png,image/webp"
+                                class="w-full text-sm text-zinc-300 file:mr-4 file:rounded-md file:border-0 file:bg-violet-600 file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-violet-700"
                             >
-
-                            <p class="mt-1 text-xs text-zinc-400">
-                                JPG, PNG o WebP. Máximo 10 MB.
-                            </p>
+                            <p class="mt-1 text-xs text-zinc-400">JPG, PNG o WEBP. Máximo 2 MB.</p>
                         </div>
 
                         {{-- Botones --}}
