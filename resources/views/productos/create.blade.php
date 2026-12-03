@@ -29,7 +29,8 @@
                     @endif
 
                     <form method="POST"
-                          action="{{ route('productos.store') }}">
+                          action="{{ route('productos.store') }}"
+                          enctype="multipart/form-data">
 
                         @csrf
                         {{-- Nombre y categoría --}}
@@ -159,6 +160,25 @@
                                 rows="3"
                                 class="w-full rounded-md border-zinc-600 bg-zinc-700 text-white shadow-sm focus:border-violet-500 focus:ring-violet-500 @error('descripcion') border-red-500 @enderror"
                             >{{ old('descripcion') }}</textarea>
+                        </div>
+
+                        {{-- Imagen --}}
+                        <div class="mb-6">
+                            <label for="imagen" class="block text-sm font-medium mb-1">
+                                Imagen (opcional)
+                            </label>
+
+                            <input
+                                type="file"
+                                id="imagen"
+                                name="imagen"
+                                accept="image/png,image/jpeg,image/webp"
+                                class="w-full rounded-md border border-zinc-600 bg-zinc-700 text-sm text-zinc-200 file:mr-4 file:rounded-md file:border-0 file:bg-violet-600 file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-violet-700 @error('imagen') border-red-500 @enderror"
+                            >
+
+                            <p class="mt-1 text-xs text-zinc-400">
+                                JPG, PNG o WebP. Máximo 10 MB.
+                            </p>
                         </div>
 
                         {{-- Botones --}}

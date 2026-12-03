@@ -29,7 +29,8 @@
                     @endif
 
                     <form method="POST"
-                          action="{{ route('productos.update', $producto->id) }}">
+                          action="{{ route('productos.update', $producto->id) }}"
+                          enctype="multipart/form-data">
 
                         @csrf
                         @method('PUT')
@@ -161,6 +162,45 @@
                                 rows="3"
                                 class="w-full rounded-md border-zinc-600 bg-zinc-700 text-white shadow-sm focus:border-violet-500 focus:ring-violet-500 @error('descripcion') border-red-500 @enderror"
                             >{{ old('descripcion', $producto->descripcion) }}</textarea>
+                        </div>
+
+                        {{-- Imagen --}}
+                        <div class="mb-6">
+                            <label for="imagen" class="block text-sm font-medium mb-1">
+                                Imagen (opcional)
+                            </label>
+
+                            @if ($producto->imagen)
+                                <div class="mb-3 flex items-center gap-4">
+
+                                    <img src="{{ asset('storage/' . $producto->imagen) }}"
+                                         alt="{{ $producto->nombre }}"
+                                         class="h-24 w-24 rounded-md border border-zinc-600 object-cover">
+
+                                    <label class="flex items-center gap-2 text-sm">
+                                        <input
+                                            type="checkbox"
+                                            name="quitar_imagen"
+                                            value="1"
+                                            class="rounded border-zinc-600 bg-zinc-700 text-violet-600 focus:ring-violet-500"
+                                        >
+                                        Quitar imagen actual
+                                    </label>
+
+                                </div>
+                            @endif
+
+                            <input
+                                type="file"
+                                id="imagen"
+                                name="imagen"
+                                accept="image/png,image/jpeg,image/webp"
+                                class="w-full rounded-md border border-zinc-600 bg-zinc-700 text-sm text-zinc-200 file:mr-4 file:rounded-md file:border-0 file:bg-violet-600 file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-violet-700 @error('imagen') border-red-500 @enderror"
+                            >
+
+                            <p class="mt-1 text-xs text-zinc-400">
+                                JPG, PNG o WebP. Máximo 10 MB. Si eliges un archivo nuevo, reemplaza al actual.
+                            </p>
                         </div>
 
                         {{-- Botones --}}

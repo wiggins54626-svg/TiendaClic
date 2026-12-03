@@ -66,7 +66,19 @@
                                         </td>
 
                                         <td class="px-4 py-3">
-                                            {{ $producto->nombre }}
+                                            <div class="flex items-center gap-3">
+
+                                                @if ($producto->imagen)
+                                                    <img src="{{ asset('storage/' . $producto->imagen) }}"
+                                                         alt="{{ $producto->nombre }}"
+                                                         class="h-10 w-10 rounded-md object-cover">
+                                                @else
+                                                    <div class="h-10 w-10 rounded-md bg-zinc-700"></div>
+                                                @endif
+
+                                                <span>{{ $producto->nombre }}</span>
+
+                                            </div>
                                         </td>
 
                                         <td class="px-4 py-3">

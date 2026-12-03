@@ -33,10 +33,16 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-                        {{-- Imagen (por ahora un recuadro vacío) --}}
-                        <div class="h-64 rounded-md bg-zinc-700 flex items-center justify-center text-zinc-400 text-sm">
-                            Sin imagen
-                        </div>
+                        {{-- Imagen del producto --}}
+                        @if ($producto->imagen)
+                            <img src="{{ asset('storage/' . $producto->imagen) }}"
+                                 alt="{{ $producto->nombre }}"
+                                 class="h-64 w-full rounded-md object-cover">
+                        @else
+                            <div class="h-64 rounded-md bg-zinc-700 flex items-center justify-center text-zinc-400 text-sm">
+                                Sin imagen
+                            </div>
+                        @endif
 
                         <div>
 

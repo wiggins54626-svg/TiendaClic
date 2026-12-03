@@ -28,6 +28,9 @@
                         Realiza la transferencia por el valor del pedido e ingresa aquí la
                         referencia o número de comprobante de la operación. Un colaborador
                         verificará el pago.
+                        <br>
+                        <br>
+                        Realiza el pago a la siguiente cuenta: Ahorros 900-0000-0000 Banco Pichincha
                     </p>
 
                     {{-- Errores de validación --}}

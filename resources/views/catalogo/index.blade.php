@@ -105,10 +105,16 @@
 
                     <div class="flex flex-col bg-zinc-800 border border-zinc-700 rounded-lg p-4 text-zinc-100">
 
-                        {{-- Imagen (por ahora un recuadro vacío) --}}
-                        <div class="h-32 mb-3 rounded-md bg-zinc-700 flex items-center justify-center text-zinc-400 text-sm">
-                            Sin imagen
-                        </div>
+                        {{-- Imagen del producto --}}
+                        @if ($producto->imagen)
+                            <img src="{{ asset('storage/' . $producto->imagen) }}"
+                                 alt="{{ $producto->nombre }}"
+                                 class="h-32 w-full mb-3 rounded-md object-cover">
+                        @else
+                            <div class="h-32 mb-3 rounded-md bg-zinc-700 flex items-center justify-center text-zinc-400 text-sm">
+                                Sin imagen
+                            </div>
+                        @endif
 
                         <a href="{{ route('catalogo.show', $producto->id) }}"
                            class="font-semibold hover:text-violet-400">
