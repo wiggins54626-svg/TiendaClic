@@ -71,7 +71,13 @@
                                     <tr class="hover:bg-zinc-700/40">
 
                                         <td class="px-4 py-3">
-                                            {{ $fila['producto']->nombre }}
+                                            <div class="flex items-center gap-3">
+                                                @if ($fila['producto']->imagen_url)
+                                                    <img src="{{ $fila['producto']->imagen_url }}" alt=""
+                                                         class="h-10 w-10 rounded object-cover border border-zinc-600">
+                                                @endif
+                                                <span>{{ $fila['producto']->nombre }}</span>
+                                            </div>
                                         </td>
 
                                         <td class="px-4 py-3">
