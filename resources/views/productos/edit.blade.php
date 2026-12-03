@@ -29,7 +29,8 @@
                     @endif
 
                     <form method="POST"
-                          action="{{ route('productos.update', $producto->id) }}">
+                          action="{{ route('productos.update', $producto->id) }}"
+                          enctype="multipart/form-data">
 
                         @csrf
                         @method('PUT')
@@ -161,6 +162,36 @@
                                 rows="3"
                                 class="w-full rounded-md border-zinc-600 bg-zinc-700 text-white shadow-sm focus:border-violet-500 focus:ring-violet-500 @error('descripcion') border-red-500 @enderror"
                             >{{ old('descripcion', $producto->descripcion) }}</textarea>
+                        </div>
+
+                        {{-- Imagen --}}
+                        <div class="mb-6">
+                            <label for="imagen" class="block text-sm font-medium mb-1">
+                                Imagen
+                            </label>
+
+                            @if ($producto->imagen_url)
+                                <div class="flex items-center gap-4 mb-3">
+                                    <img src="{{ $producto->imagen_url }}"
+                                         alt="{{ $producto->nombre }}"
+                                         class="h-24 w-24 rounded-md object-cover border border-zinc-600">
+
+                                    <label class="inline-flex items-center gap-2 text-sm text-zinc-300">
+                                        <input type="checkbox" name="quitar_imagen" value="1"
+                                               class="rounded border-zinc-600 bg-zinc-700 text-violet-600 focus:ring-violet-500">
+                                        Quitar imagen actual
+                                    </label>
+                                </div>
+                            @endif
+
+                            <input
+                                type="file"
+                                id="imagen"
+                                name="imagen"
+                                accept="image/jpeg,image/png,image/webp"
+                                class="w-full text-sm text-zinc-300 file:mr-4 file:rounded-md file:border-0 file:bg-violet-600 file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-violet-700"
+                            >
+                            <p class="mt-1 text-xs text-zinc-400">JPG, PNG o WEBP. Máximo 2 MB. Si eliges una nueva, reemplaza la actual.</p>
                         </div>
 
                         {{-- Botones --}}

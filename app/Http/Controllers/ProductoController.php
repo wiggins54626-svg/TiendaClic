@@ -7,6 +7,7 @@ use App\Models\Producto;
 use App\Models\Categoria;
 use App\Models\PedidoItem;
 use App\Models\CarritoItem;
+use Illuminate\Support\Facades\Storage;
 
 class ProductoController extends Controller
 {
@@ -43,9 +44,16 @@ class ProductoController extends Controller
             'stock' => 'required|integer|min:0',
             'stock_minimo' => 'required|integer|min:0',
             'activo' => 'required|in:0,1',
+            'imagen' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
-        Producto::create($request->all());
+        $datos = $request->except('imagen', 'quitar_imagen');
+
+        if ($request->hasFile('imagen')) {
+            $datos['imagen'] = $request->file('imagen')->store('productos', 'public');
+        }
+
+        Producto::create($datos);
 
         return redirect()->route('productos.index')
             ->with('success', 'Producto creado exitosamente.');
@@ -81,9 +89,22 @@ class ProductoController extends Controller
             'stock' => 'required|integer|min:0',
             'stock_minimo' => 'required|integer|min:0',
             'activo' => 'required|in:0,1',
+            'imagen' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'quitar_imagen' => 'nullable|boolean',
         ]);
 
-        $producto->update($request->all());
+        $datos = $request->except('imagen', 'quitar_imagen');
+
+        if ($request->hasFile('imagen')) {
+            // Reemplaza la imagen anterior
+            $this->borrarImagen($producto);
+            $datos['imagen'] = $request->file('imagen')->store('productos', 'public');
+        } elseif ($request->boolean('quitar_imagen')) {
+            $this->borrarImagen($producto);
+            $datos['imagen'] = null;
+        }
+
+        $producto->update($datos);
 
         return redirect()->route('productos.index')
             ->with('success', 'Producto actualizado exitosamente.');
@@ -102,9 +123,20 @@ class ProductoController extends Controller
                 ->with('error', 'No se puede eliminar: el producto tiene pedidos o está en un carrito. Desactívalo en su lugar.');
         }
 
+        $this->borrarImagen($producto);
         $producto->delete();
 
         return redirect()->route('productos.index')
             ->with('success', 'Producto eliminado exitosamente.');
+    }
+
+    /**
+     * Elimina del disco la imagen actual del producto, si tiene.
+     */
+    private function borrarImagen(Producto $producto): void
+    {
+        if ($producto->imagen) {
+            Storage::disk('public')->delete($producto->imagen);
+        }
     }
 }
